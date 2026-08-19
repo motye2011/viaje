@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aventura Global - Agencia de Viajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="header__contenedor">
+            <div class="header__logo">
+                <h1>Aventura Global</h1>
+            </div>
+            <nav class="header__nav">
+                <ul class="header__menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#resenas">Reseñas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main>
+
+        <!-- CARRUSEL / SLIDER -->
+        <section id="inicio" class="carrusel">
+            <div class="carrusel__contenedor">
+                <div class="carrusel__pista" id="carruselPista">
+                    <div class="carrusel__slide">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=600&fit=crop" alt="Playa paradisíaca en el Caribe">
+                        <div class="carrusel__texto">
+                            <h2>Descubre el Caribe</h2>
+                            <p>Playas de arena blanca y aguas cristalinas te esperan</p>
+                        </div>
+                    </div>
+                    <div class="carrusel__slide">
+                        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&h=600&fit=crop" alt="Montañas en los Andes">
+                        <div class="carrusel__texto">
+                            <h2>Explora los Andes</h2>
+                            <p>Aventuras en la cordillera más impresionante de Sudamérica</p>
+                        </div>
+                    </div>
+                    <div class="carrusel__slide">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&h=600&fit=crop" alt="Templos en Japón">
+                        <div class="carrusel__texto">
+                            <h2>Conoce Japón</h2>
+                            <p>Tradición y modernidad en un solo destino</p>
+                        </div>
+                    </div>
+                    <div class="carrusel__slide">
+                        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&h=600&fit=crop" alt="Europa encantadora">
+                        <div class="carrusel__texto">
+                            <h2>Recorre Europa</h2>
+                            <p>Historia, cultura y gastronomía en cada ciudad</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carrusel__controles" id="carruselPuntos">
+                    <button class="carrusel__punto activo" data-index="0" aria-label="Ir a slide 1"></button>
+                    <button class="carrusel__punto" data-index="1" aria-label="Ir a slide 2"></button>
+                    <button class="carrusel__punto" data-index="2" aria-label="Ir a slide 3"></button>
+                    <button class="carrusel__punto" data-index="3" aria-label="Ir a slide 4"></button>
+                </div>
+                <button class="carrusel__flecha carrusel__flecha--izq" id="btnIzq" aria-label="Slide anterior">&#8249;</button>
+                <button class="carrusel__flecha carrusel__flecha--der" id="btnDer" aria-label="Slide siguiente">&#8250;</button>
+            </div>
+        </section>
+
+        <!-- DESTINOS / PAQUETES -->
+        <section id="destinos" class="destinos">
+            <div class="seccion__contenedor">
+                <h2 class="seccion__titulo">Nuestros Paquetes de Viaje</h2>
+                <p class="seccion__subtitulo">Elige la aventura perfecta para ti y tu familia</p>
+
+                <div class="destinos__grid">
+                    <article class="destinos__card">
+                        <div class="destinos__card-img">
+                            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=400&fit=crop" alt="Caribe" loading="lazy">
+                        </div>
+                        <div class="destinos__card-contenido">
+                            <h3>Caribe Tropical</h3>
+                            <p>Vive una semana de ensueño en las playas más hermosas del Caribe. Incluye hospedaje en resort 5 estelas, comidas buffet, actividades acuáticas y excursiones a islas cercanas.</p>
+                            <div class="destinos__card-detalles">
+                                <span class="destinos__duracion">7 días / 6 noches</span>
+                                <span class="destinos__precio">$1,200 USD</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="destinos__card">
+                        <div class="destinos__card-img">
+                            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=400&fit=crop" alt="Andes" loading="lazy">
+                        </div>
+                        <div class="destinos__card-contenido">
+                            <h3>Aventura en los Andes</h3>
+                            <p>Recorre los senderos más impresionantes de la cordillera andina. Incluye trekking guiado, campamento de montaña, visitas a comunidades locales y degustación de comida típica.</p>
+                            <div class="destinos__card-detalles">
+                                <span class="destinos__duracion">5 días / 4 noches</span>
+                                <span class="destinos__precio">$850 USD</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="destinos__card">
+                        <div class="destinos__card-img">
+                            <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&h=400&fit=crop" alt="Japón" loading="lazy">
+                        </div>
+                        <div class="destinos__card-contenido">
+                            <h3>Japón Imperial</h3>
+                            <p>Sumérgete en la cultura japonesa con un recorrido por Tokio, Kioto y Osaka. Incluye hotel boutique, pase de tren rápido, entradas a templos y experiencia de ceremonia del té.</p>
+                            <div class="destinos__card-detalles">
+                                <span class="destinos__duracion">10 días / 9 noches</span>
+                                <span class="destinos__precio">$2,500 USD</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALERÍA DE FOTOS -->
+        <section id="galeria" class="galeria">
+            <div class="seccion__contenedor">
+                <h2 class="seccion__titulo">Galería de Destinos</h2>
+                <p class="seccion__subtitulo">Momentos inolvidables capturados por nuestros viajeros</p>
+
+                <div class="galeria__grid">
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=400&h=300&fit=crop" alt="Playa tropical" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Playa del Caribe</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=400&h=300&fit=crop" alt="Montañas nevadas" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Montañas Andinas</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?w=400&h=300&fit=crop" alt="Templo japonés" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Templo de Kioto</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400&h=300&fit=crop" alt="Torre Eiffel" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>París, Francia</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=400&h=300&fit=crop" alt="Costa italiana" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Costa Amalfitana</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=400&h=300&fit=crop" alt="Sahara" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Desierto del Sahara</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400&h=300&fit=crop" alt="Lago" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Lago de los Cisnes</span>
+                        </div>
+                    </div>
+                    <div class="galeria__item">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=400&h=300&fit=crop" alt="Ciudad nocturna" loading="lazy">
+                        <div class="galeria__overlay">
+                            <span>Tokio de Noche</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESEÑAS DE CLIENTES -->
+        <section id="resenas" class="resenas">
+            <div class="seccion__contenedor">
+                <h2 class="seccion__titulo">Lo Que Dicen Nuestros Clientes</h2>
+                <p class="seccion__subtitulo">Experiencias reales de quienes ya viajaron con nosotros</p>
+
+                <div class="resenas__grid">
+                    <article class="resenas__card">
+                        <div class="resenas__cabecera">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face" alt="Foto de María González" class="resenas__foto" loading="lazy">
+                            <div class="resenas__info">
+                                <h4>María González</h4>
+                                <span>Viaje al Caribe - Enero 2025</span>
+                            </div>
+                        </div>
+                        <div class="resenas__estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Una experiencia absolutamente maravillosa. El resort era increíble, las excursiones bien organizadas y el personal súper amable. ¡Volveré seguramente!"</p>
+                    </article>
+
+                    <article class="resenas__card">
+                        <div class="resenas__cabecera">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face" alt="Foto de Carlos Mendoza" class="resenas__foto" loading="lazy">
+                            <div class="resenas__info">
+                                <h4>Carlos Mendoza</h4>
+                                <span>Aventura en los Andes - Marzo 2025</span>
+                            </div>
+                        </div>
+                        <div class="resenas__estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"El trekking fue desafiante pero los guías profesionales nos hicieron sentir seguros. Las vistas desde la cima son impresionantes. Totalmente recomendado."</p>
+                    </article>
+
+                    <article class="resenas__card">
+                        <div class="resenas__cabecera">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face" alt="Foto de Laura Fernández" class="resenas__foto" loading="lazy">
+                            <div class="resenas__info">
+                                <h4>Laura Fernández</h4>
+                                <span>Japón Imperial - Junio 2025</span>
+                            </div>
+                        </div>
+                        <div class="resenas__estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        <p>"Japón superó todas mis expectativas. Los templos son hermosos, la gastronomía exquisita y la organización del viaje fue impecable. Una experiencia de vida."</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="contacto">
+            <div class="seccion__contenedor">
+                <h2 class="seccion__titulo">Contáctanos</h2>
+                <p class="seccion__subtitulo">¿Tienes preguntas? Estamos aquí para ayudarte</p>
+
+                <form class="contacto__formulario" action="#" method="post">
+                    <div class="contacto__fila">
+                        <div class="contacto__campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="contacto__campo">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        </div>
+                    </div>
+                    <div class="contacto__campo">
+                        <label for="asunto">Asunto</label>
+                        <input type="text" id="asunto" name="asunto" placeholder="¿En qué podemos ayudarte?" required>
+                    </div>
+                    <div class="contacto__campo">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    </div>
+                    <button type="submit" class="contacto__boton">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="footer__contenedor">
+            <div class="footer__columna">
+                <h3>Aventura Global</h3>
+                <p>Haciendo realidad tus sueños de viaje desde 2010. Certificados y respaldados por las principales organizaciones de turismo internacional.</p>
+            </div>
+            <div class="footer__columna">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#destinos">Destinos</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#resenas">Reseñas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer__columna">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>Av. Principal #123, Ciudad</li>
+                    <li>Tel: +57 (601) 123-4567</li>
+                    <li>Email: info@aventuraglobal.com</li>
+                    <li>Lun - Vie: 8:00 AM - 6:00 PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__abajo">
+            <p>&copy; 2025 Aventura Global. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
