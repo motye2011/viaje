@@ -6,15 +6,16 @@
 /* ---------- 1. Colores y fuentes ---------- */
 
 :root {
-    --crema: #f5efe3;      /* fondo de la pagina */
-    --papel: #fffcf4;      /* fondo de tarjetas */
-    --verde: #23402f;      /* color principal (verde bosque) */
-    --verde-oscuro: #16301f;
-    --terracota: #e05a33;  /* color de acento */
-    --tinta: #262420;      /* color del texto */
-    --gris: #8a8578;       /* texto secundario */
-    --linea: #dcd3c0;      /* color de bordes */
-    --sombra: 6px 6px 0 rgba(35, 64, 47, 0.12); /* sombra dura editorial */
+    --fondo: #0e1311;        /* fondo de la pagina (casi negro verdoso) */
+    --papel: #1b2420;        /* superficies y tarjetas en oscuro */
+    --crema: #f3eddf;        /* color claro: textos sobre fondo oscuro */
+    --verde: #4f8d6b;        /* color principal (verde medio) */
+    --verde-oscuro: #0a0f0c; /* footer */
+    --terracota: #e56a3f;    /* color de acento */
+    --tinta: #e9e4d6;        /* color del texto (claro) */
+    --gris: #98a094;         /* texto secundario */
+    --linea: #2c3730;        /* color de bordes */
+    --sombra: 6px 6px 0 rgba(0, 0, 0, 0.35); /* sombra dura editorial */
 }
 
 * {
@@ -25,7 +26,7 @@
 
 body {
     font-family: 'Karla', 'Segoe UI', sans-serif;
-    background: var(--crema);
+    background: var(--fondo);
     color: var(--tinta);
     line-height: 1.7;
 }
@@ -71,7 +72,7 @@ ul { list-style: none; }
     content: "";
     position: absolute;
     inset: -4px;
-    border: 1px solid rgba(224, 90, 51, 0.5);
+    border: 1px solid rgba(229, 106, 63, 0.5);
     border-radius: 50%;
     animation: sonar 2.5s ease-in-out infinite;
 }
@@ -87,7 +88,7 @@ ul { list-style: none; }
 }
 
 .site-header {
-    background: rgba(245, 239, 227, 0.92);
+    background: rgba(14, 19, 17, 0.92);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--linea);
     position: sticky;
@@ -192,7 +193,7 @@ ul { list-style: none; }
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(75deg, rgba(22, 48, 31, 0.8), rgba(22, 48, 31, 0.1) 60%);
+    background: linear-gradient(75deg, rgba(8, 12, 10, 0.8), rgba(8, 12, 10, 0.15) 60%);
 }
 
 .hero__texto {
@@ -200,7 +201,7 @@ ul { list-style: none; }
     z-index: 2;
     left: clamp(20px, 6vw, 90px);
     bottom: 70px;
-    color: var(--papel);
+    color: var(--crema);
     max-width: 560px;
 }
 
@@ -261,7 +262,7 @@ ul { list-style: none; }
 
 .glitch {
     position: relative;
-    color: var(--papel);
+    color: var(--crema);
 }
 
 /* dos copias del texto se superponen y se recortan para crear el efecto */
@@ -272,7 +273,7 @@ ul { list-style: none; }
     top: 0;
     left: 0;
     width: 100%;
-    color: var(--papel);
+    color: var(--crema);
     overflow: hidden;
     clip: rect(0, 900px, 0, 0); /* se muestra solo una tira del texto */
 }
@@ -432,7 +433,7 @@ ul { list-style: none; }
 
 @keyframes pulso {
     0%, 100% { box-shadow: var(--sombra); }
-    50%      { box-shadow: var(--sombra), 0 0 0 8px rgba(224, 90, 51, 0.25); }
+    50%      { box-shadow: var(--sombra), 0 0 0 8px rgba(229, 106, 63, 0.3); }
 }
 
 /* sin movimiento preferido: se apagan las animaciones nuevas */
@@ -458,7 +459,7 @@ ul { list-style: none; }
     font-family: 'Playfair Display', serif;
     font-style: italic;
     font-size: 1.3rem;
-    color: var(--papel);
+    color: var(--crema);
     letter-spacing: 3px;
 }
 
@@ -477,8 +478,8 @@ ul { list-style: none; }
     height: 52px;
     align-items: center;
     justify-content: center;
-    background: var(--papel);
-    color: var(--verde);
+    background: rgba(13, 18, 15, 0.6);
+    color: var(--crema);
     font-family: 'Playfair Display', serif;
     font-size: 1.6rem;
     cursor: pointer;
@@ -487,7 +488,7 @@ ul { list-style: none; }
 
 .hero__flecha:hover {
     background: var(--terracota);
-    color: var(--papel);
+    color: var(--crema);
 }
 
 #h1:checked ~ .hero__flechas .hero__flecha--h1,
@@ -516,7 +517,7 @@ ul { list-style: none; }
     transition: 0.3s;
 }
 
-.hero__punto:hover { background: var(--papel); }
+.hero__punto:hover { background: var(--crema); }
 
 /* el punto del slide activo se alarga en dorado */
 #h1:checked ~ .hero__puntos label:nth-child(1),
@@ -569,7 +570,7 @@ ul { list-style: none; }
 
 /* ---------- 5. Paquetes (filas en zigzag) ---------- */
 
-.paquetes { background: var(--crema); }
+.paquetes { background: var(--fondo); }
 
 .paquete {
     display: grid;
@@ -698,7 +699,7 @@ ul { list-style: none; }
 
 /* ---------- 7. Reseñas (citas editoriales) ---------- */
 
-.resenas { background: var(--crema); }
+.resenas { background: var(--fondo); }
 
 .resenas__grid {
     display: grid;
@@ -809,7 +810,7 @@ ul { list-style: none; }
 }
 
 .formulario__campo input::placeholder,
-.formulario__campo textarea::placeholder { color: #b5ad9c; }
+.formulario__campo textarea::placeholder { color: #7a8178; }
 
 .boton {
     align-self: flex-start;
@@ -836,7 +837,7 @@ ul { list-style: none; }
 
 .site-footer {
     background: var(--verde-oscuro);
-    color: #c9c2b2;
+    color: var(--gris);
 }
 
 .site-footer__dentro {
