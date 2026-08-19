@@ -54,6 +54,38 @@ ul { list-style: none; }
     padding: 6px 28px;
 }
 
+/* punto que late y emite ondas, tipo notificacion "en vivo" */
+.punto-vivo {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border-radius: 50%;
+    background: var(--terracota);
+    position: relative;
+    animation: latido 2.5s ease-in-out infinite;
+}
+
+.punto-vivo::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(224, 90, 51, 0.5);
+    border-radius: 50%;
+    animation: sonar 2.5s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.3); }
+}
+
+@keyframes sonar {
+    0%        { transform: scale(0.8); opacity: 1; }
+    70%, 100% { transform: scale(2);   opacity: 0; }
+}
+
 .site-header {
     background: rgba(245, 239, 227, 0.92);
     backdrop-filter: blur(6px);
@@ -192,6 +224,229 @@ ul { list-style: none; }
     font-size: 1.05rem;
     opacity: 0.9;
     max-width: 40ch;
+}
+
+/* los textos del hero entran en cascada al cargar la pagina:
+   primero la etiqueta, luego el titulo y por ultimo el parrafo */
+.hero__etiqueta {
+    opacity: 0;
+    animation: entrar 500ms ease-out 150ms forwards;
+}
+
+.hero__texto h2 {
+    opacity: 0;
+    animation: entrar 600ms ease-out 350ms forwards;
+}
+
+.hero__texto p {
+    opacity: 0;
+    animation: entrar 600ms ease-out 550ms forwards;
+}
+
+@keyframes entrar {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__etiqueta,
+    .hero__texto h2,
+    .hero__texto p {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* ---------- 3b. Titulos con efecto glitch ---------- */
+
+.glitch {
+    position: relative;
+    color: var(--papel);
+}
+
+/* dos copias del texto se superponen y se recortan para crear el efecto */
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: var(--papel);
+    overflow: hidden;
+    clip: rect(0, 900px, 0, 0); /* se muestra solo una tira del texto */
+}
+
+.glitch::before {
+    left: -2px;
+    text-shadow: 1px 0 blue;
+    animation: noise-1 3s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: 2px;
+    text-shadow: -1px 0 red;
+    animation: noise-2 2s infinite linear alternate-reverse;
+}
+
+/* cada paso recorta una tira distinta del texto (20 pasos por animacion) */
+@keyframes noise-1 {
+    0%   { clip: rect(41px, 9999px, 67px, 0); }
+    5%   { clip: rect(12px, 9999px, 29px, 0); }
+    10%  { clip: rect(76px, 9999px, 96px, 0); }
+    15%  { clip: rect(8px, 9999px, 44px, 0); }
+    20%  { clip: rect(55px, 9999px, 81px, 0); }
+    25%  { clip: rect(23px, 9999px, 33px, 0); }
+    30%  { clip: rect(89px, 9999px, 17px, 0); }
+    35%  { clip: rect(3px, 9999px, 72px, 0); }
+    40%  { clip: rect(61px, 9999px, 28px, 0); }
+    45%  { clip: rect(35px, 9999px, 58px, 0); }
+    50%  { clip: rect(14px, 9999px, 91px, 0); }
+    55%  { clip: rect(78px, 9999px, 8px, 0); }
+    60%  { clip: rect(44px, 9999px, 64px, 0); }
+    65%  { clip: rect(26px, 9999px, 37px, 0); }
+    70%  { clip: rect(92px, 9999px, 21px, 0); }
+    75%  { clip: rect(6px, 9999px, 85px, 0); }
+    80%  { clip: rect(50px, 9999px, 13px, 0); }
+    85%  { clip: rect(70px, 9999px, 46px, 0); }
+    90%  { clip: rect(32px, 9999px, 74px, 0); }
+    95%  { clip: rect(18px, 9999px, 52px, 0); }
+    100% { clip: rect(84px, 9999px, 5px, 0); }
+}
+
+@keyframes noise-2 {
+    0%   { clip: rect(63px, 9999px, 26px, 0); }
+    5%   { clip: rect(9px, 9999px, 88px, 0); }
+    10%  { clip: rect(47px, 9999px, 15px, 0); }
+    15%  { clip: rect(82px, 9999px, 60px, 0); }
+    20%  { clip: rect(21px, 9999px, 39px, 0); }
+    25%  { clip: rect(57px, 9999px, 7px, 0); }
+    30%  { clip: rect(4px, 9999px, 71px, 0); }
+    35%  { clip: rect(94px, 9999px, 33px, 0); }
+    40%  { clip: rect(29px, 9999px, 55px, 0); }
+    45%  { clip: rect(68px, 9999px, 11px, 0); }
+    50%  { clip: rect(16px, 9999px, 79px, 0); }
+    55%  { clip: rect(73px, 9999px, 42px, 0); }
+    60%  { clip: rect(38px, 9999px, 24px, 0); }
+    65%  { clip: rect(2px, 9999px, 90px, 0); }
+    70%  { clip: rect(87px, 9999px, 48px, 0); }
+    75%  { clip: rect(25px, 9999px, 66px, 0); }
+    80%  { clip: rect(53px, 9999px, 19px, 0); }
+    85%  { clip: rect(10px, 9999px, 83px, 0); }
+    90%  { clip: rect(65px, 9999px, 36px, 0); }
+    95%  { clip: rect(40px, 9999px, 94px, 0); }
+    100% { clip: rect(79px, 9999px, 22px, 0); }
+}
+
+
+
+
+
+
+
+/* si el usuario prefiere menos movimiento, solo queda el texto original
+   (las copias quedan recortadas a alto 0 por clip, invisibles) */
+@media (prefers-reduced-motion: reduce) {
+    .glitch::before,
+    .glitch::after {
+        animation: none;
+    }
+}
+
+/* ---------- 3c. Otras animaciones modernas ---------- */
+
+/* cinta de destinos que se desliza sin fin */
+.cinta {
+    background: var(--verde);
+    color: var(--crema);
+    overflow: hidden;
+    padding: 14px 0;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+}
+
+.cinta__pista {
+    display: flex;
+    width: max-content;
+    animation: deslizar 22s linear infinite;
+}
+
+.cinta__pista p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    padding-right: 40px;
+}
+
+/* el texto se repite dos veces; al moverse -50% el bucle es invisible */
+@keyframes deslizar {
+    to { transform: translateX(-50%); }
+}
+
+/* las secciones aparecen suavemente al entrar en pantalla
+   (misma tecnica de la barra de progreso: animation-timeline) */
+@supports (animation-timeline: view()) {
+    .section__cabecera,
+    .paquete,
+    .resena {
+        animation: aparecer linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* destello que recorre el boton de enviar */
+.boton {
+    position: relative;
+    overflow: hidden;
+}
+
+.boton::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    animation: brillo 3.5s infinite;
+}
+
+@keyframes brillo {
+    0%        { left: -80%; }
+    55%, 100% { left: 130%; }
+}
+
+/* halo que late alrededor del boton para llamar la atencion */
+.boton {
+    animation: pulso 2.5s ease-in-out infinite;
+}
+
+@keyframes pulso {
+    0%, 100% { box-shadow: var(--sombra); }
+    50%      { box-shadow: var(--sombra), 0 0 0 8px rgba(224, 90, 51, 0.25); }
+}
+
+/* sin movimiento preferido: se apagan las animaciones nuevas */
+@media (prefers-reduced-motion: reduce) {
+    .cinta__pista,
+    .boton,
+    .boton::after,
+    .section__cabecera,
+    .paquete,
+    .resena,
+    .punto-vivo,
+    .punto-vivo::after {
+        animation: none;
+    }
 }
 
 /* contador "01 / 04" arriba a la derecha */
@@ -423,6 +678,13 @@ ul { list-style: none; }
     width: 100%;
     height: 230px;
     object-fit: cover;
+    filter: grayscale(0.3);
+    transition: filter 0.4s, transform 0.4s;
+}
+
+.foto:hover img {
+    filter: grayscale(0);
+    transform: scale(1.05);
 }
 
 .foto figcaption {
@@ -622,6 +884,34 @@ ul { list-style: none; }
     text-transform: uppercase;
 }
 
+/* ---------- 9b. Barra de progreso al hacer scroll ---------- */
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: var(--terracota);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: crecer-progreso linear;
+    animation-timeline: scroll();
+    z-index: 200;
+}
+
+/* la barra crece del 0% al 100% segun el scroll de la pagina */
+@keyframes crecer-progreso {
+    to { transform: scaleX(1); }
+}
+
+/* si el usuario prefiere menos movimiento, la barra queda oculta */
+@media (prefers-reduced-motion: reduce) {
+    .progress-bar {
+        animation: none;
+    }
+}
+
 /* ---------- 10. Responsive ---------- */
 
 @media (max-width: 900px) {
@@ -662,6 +952,8 @@ ul { list-style: none; }
     .hero__puntos { right: 16px; }
 
     .section { padding: 60px 0; }
+
+    .cinta__pista p { font-size: 1rem; padding-right: 28px; }
 
     .galeria__grid { grid-template-columns: 1fr; }
 

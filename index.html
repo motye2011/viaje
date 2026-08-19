@@ -12,9 +12,12 @@
 </head>
 <body>
 
+    <!-- barra de progreso que se llena al hacer scroll -->
+    <div class="progress-bar"></div>
+
     <!-- ============ ENCABEZADO ============ -->
     <div class="topbar">
-        <p>Agenda 2026 · Nuevas rutas disponibles</p>
+        <p><span class="punto-vivo" aria-hidden="true"></span>Agenda 2026 · Nuevas rutas disponibles</p>
         <p>Lun a Vie 8:00 - 18:00 · +57 (601) 123 45 67</p>
     </div>
 
@@ -51,7 +54,7 @@
                     <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80" alt="Playa paradisíaca en el Caribe">
                     <div class="hero__texto">
                         <span class="hero__etiqueta">Destino destacado</span>
-                        <h2>El Caribe te espera</h2>
+                        <h2 class="hero__titulo glitch" data-text="El Caribe te espera">El Caribe te espera</h2>
                         <p>Playas de arena blanca y aguas cristalinas</p>
                     </div>
                 </div>
@@ -59,7 +62,7 @@
                     <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80" alt="Lago en los Andes">
                     <div class="hero__texto">
                         <span class="hero__etiqueta">Destino destacado</span>
-                        <h2>Explora los Andes</h2>
+                        <h2 class="hero__titulo glitch" data-text="Explora los Andes">Explora los Andes</h2>
                         <p>Aventuras en la cordillera más impresionante de Sudamérica</p>
                     </div>
                 </div>
@@ -67,7 +70,7 @@
                     <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600&q=80" alt="Templos en Japón">
                     <div class="hero__texto">
                         <span class="hero__etiqueta">Destino destacado</span>
-                        <h2>Conoce Japón</h2>
+                        <h2 class="hero__titulo glitch" data-text="Conoce Japón">Conoce Japón</h2>
                         <p>Tradición y modernidad en un solo destino</p>
                     </div>
                 </div>
@@ -75,7 +78,7 @@
                     <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1600&q=80" alt="Calles de Europa">
                     <div class="hero__texto">
                         <span class="hero__etiqueta">Destino destacado</span>
-                        <h2>Recorre Europa</h2>
+                        <h2 class="hero__titulo glitch" data-text="Recorre Europa">Recorre Europa</h2>
                         <p>Historia, cultura y gastronomía en cada ciudad</p>
                     </div>
                 </div>
@@ -103,6 +106,14 @@
                 <label for="h4" class="hero__punto"></label>
             </div>
         </section>
+
+        <!-- ===== CINTA DE DESTINOS ===== -->
+        <div class="cinta" aria-hidden="true">
+            <div class="cinta__pista">
+                <p>Caribe Tropical &bull; Trekking en los Andes &bull; Japón Imperial &bull; Recorre Europa &bull;</p>
+                <p>Caribe Tropical &bull; Trekking en los Andes &bull; Japón Imperial &bull; Recorre Europa &bull;</p>
+            </div>
+        </div>
 
         <!-- ===== PAQUETES DE VIAJE ===== -->
         <section id="destinos" class="section paquetes">
@@ -197,13 +208,17 @@
                         <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80" alt="Desierto del Sahara">
                         <figcaption>Desierto del Sahara</figcaption>
                     </figure>
-                    <figure class="foto foto--ancha">
-                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&q=80" alt="Tokio de noche">
+                    <figure class="foto">
+                        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokio de noche">
                         <figcaption>Tokio de noche</figcaption>
                     </figure>
-                    <figure class="foto">
-                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600&q=80" alt="Globos en Capadocia">
+                    <figure class="foto foto--ancha">
+                        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=900&q=80" alt="Globos en Capadocia">
                         <figcaption>Capadocia, Turquía</figcaption>
+                    </figure>
+                    <figure class="foto foto--ancha">
+                        <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=900&q=80" alt="Machu Picchu">
+                        <figcaption>Machu Picchu, Perú</figcaption>
                     </figure>
                 </div>
             </div>
