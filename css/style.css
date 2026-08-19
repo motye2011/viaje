@@ -1,655 +1,673 @@
 /* ============================================
-   AVENTURA GLOBAL - CSS
-   Agencia de Viajes - Sitio Web Estático
+   ROLOVIAJES - Diseño editorial "revista de viajes"
+   Solo HTML + CSS (sin JavaScript)
    ============================================ */
 
-/* ----- RESET Y VARIABLES ----- */
-*,
-*::before,
-*::after {
+/* ---------- 1. Colores y fuentes ---------- */
+
+:root {
+    --crema: #f5efe3;      /* fondo de la pagina */
+    --papel: #fffcf4;      /* fondo de tarjetas */
+    --verde: #23402f;      /* color principal (verde bosque) */
+    --verde-oscuro: #16301f;
+    --terracota: #e05a33;  /* color de acento */
+    --tinta: #262420;      /* color del texto */
+    --gris: #8a8578;       /* texto secundario */
+    --linea: #dcd3c0;      /* color de bordes */
+    --sombra: 6px 6px 0 rgba(35, 64, 47, 0.12); /* sombra dura editorial */
+}
+
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --color-primario: #1a73a7;
-    --color-primario-oscuro: #0d4f73;
-    --color-secundario: #e8a838;
-    --color-texto: #333333;
-    --color-texto-claro: #666666;
-    --color-fondo: #ffffff;
-    --color-fondo-gris: #f5f7fa;
-    --color-fondo-oscuro: #1a1a2e;
-    --color-borde: #e0e0e0;
-    --sombra-suave: 0 2px 10px rgba(0, 0, 0, 0.08);
-    --sombra-media: 0 4px 20px rgba(0, 0, 0, 0.12);
-    --sombra-fuerte: 0 8px 30px rgba(0, 0, 0, 0.18);
-    --radio-borde: 8px;
-    --transicion: 0.3s ease;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--color-texto);
-    background-color: var(--color-fondo);
-    line-height: 1.6;
+    font-family: 'Karla', 'Segoe UI', sans-serif;
+    background: var(--crema);
+    color: var(--tinta);
+    line-height: 1.7;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
+/* los encabezados usan la fuente serif de revista */
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.2;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ---------- 2. Barra superior y encabezado ---------- */
+
+.topbar {
+    background: var(--verde);
+    color: var(--crema);
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 28px;
 }
 
-ul {
-    list-style: none;
-}
-
-/* ----- CONTENEDOR COMÚN ----- */
-.seccion__contenedor {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-.seccion__titulo {
-    text-align: center;
-    font-size: 2.2rem;
-    color: var(--color-primario-oscuro);
-    margin-bottom: 8px;
-}
-
-.seccion__subtitulo {
-    text-align: center;
-    color: var(--color-texto-claro);
-    font-size: 1.1rem;
-    margin-bottom: 40px;
-}
-
-/* ============================================
-   HEADER
-   ============================================ */
-.header {
-    background-color: var(--color-fondo);
-    box-shadow: var(--sombra-suave);
+.site-header {
+    background: rgba(245, 239, 227, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--linea);
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 100;
 }
 
-.header__contenedor {
+.site-header__dentro {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 12px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 70px;
 }
 
-.header__logo h1 {
-    font-size: 1.6rem;
-    color: var(--color-primario);
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img { height: 44px; }
+
+.logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
     font-weight: 700;
+    color: var(--verde);
 }
 
-.header__menu {
+.nav ul { display: flex; gap: 6px; }
+
+.nav a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--tinta);
+    padding: 8px 12px;
+    border-bottom: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: var(--terracota);
+    border-bottom-color: var(--terracota);
+}
+
+/* ---------- 3. Carrusel principal ---------- */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 72vh;
+    min-height: 480px;
+    overflow: hidden;  /* oculta las fotos que no se ven */
+    background: var(--verde);
+}
+
+/* los radios ocultos guardan el slide activo */
+.hero input { display: none; }
+
+.hero__pista {
+    display: flex;
+    height: 100%;
+    transition: transform 0.6s;
+    animation: slider-auto 16s infinite; /* cambia solo cada pocos segundos */
+}
+
+@keyframes slider-auto {
+    0%, 18%  { transform: translateX(0); }
+    25%, 43% { transform: translateX(-100%); }
+    50%, 68% { transform: translateX(-200%); }
+    75%, 93% { transform: translateX(-300%); }
+    100%     { transform: translateX(0); }
+}
+
+/* si el usuario toca puntos o flechas se detiene lo automatico */
+.hero:has(input:checked) .hero__pista { animation: none; }
+
+/* mover la pista segun el radio marcado */
+#h1:checked ~ .hero__pista { transform: translateX(0); }
+#h2:checked ~ .hero__pista { transform: translateX(-100%); }
+#h3:checked ~ .hero__pista { transform: translateX(-200%); }
+#h4:checked ~ .hero__pista { transform: translateX(-300%); }
+
+.hero__slide {
+    position: relative;
+    min-width: 100%;
+    height: 100%;
+}
+
+.hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* velo oscuro sobre la foto para que el texto se lea */
+.hero__slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(75deg, rgba(22, 48, 31, 0.8), rgba(22, 48, 31, 0.1) 60%);
+}
+
+.hero__texto {
+    position: absolute;
+    z-index: 2;
+    left: clamp(20px, 6vw, 90px);
+    bottom: 70px;
+    color: var(--papel);
+    max-width: 560px;
+}
+
+.hero__etiqueta {
+    display: inline-block;
+    background: var(--terracota);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-bottom: 14px;
+}
+
+.hero__texto h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    margin-bottom: 10px;
+}
+
+.hero__texto p {
+    font-size: 1.05rem;
+    opacity: 0.9;
+    max-width: 40ch;
+}
+
+/* contador "01 / 04" arriba a la derecha */
+.hero__contador {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    right: 28px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--papel);
+    letter-spacing: 3px;
+}
+
+/* flechas: cuadros abajo a la izquierda */
+.hero__flechas {
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    left: clamp(20px, 6vw, 90px);
+    display: flex;
+}
+
+.hero__flecha {
+    display: none;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    background: var(--papel);
+    color: var(--verde);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero__flecha:hover {
+    background: var(--terracota);
+    color: var(--papel);
+}
+
+#h1:checked ~ .hero__flechas .hero__flecha--h1,
+#h2:checked ~ .hero__flechas .hero__flecha--h2,
+#h3:checked ~ .hero__flechas .hero__flecha--h3,
+#h4:checked ~ .hero__flechas .hero__flecha--h4 {
+    display: flex;
+}
+
+/* puntos: pildoras abajo a la derecha */
+.hero__puntos {
+    position: absolute;
+    z-index: 3;
+    bottom: 18px;
+    right: 28px;
     display: flex;
     gap: 8px;
 }
 
-.header__menu a {
-    padding: 8px 16px;
-    border-radius: var(--radio-borde);
-    color: var(--color-texto);
-    font-weight: 500;
-    transition: background-color var(--transicion), color var(--transicion);
+.hero__punto {
+    width: 12px;
+    height: 12px;
+    border-radius: 99px;
+    background: rgba(255, 252, 244, 0.45);
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.header__menu a:hover {
-    background-color: var(--color-primario);
-    color: var(--color-fondo);
+.hero__punto:hover { background: var(--papel); }
+
+/* el punto del slide activo se alarga en dorado */
+#h1:checked ~ .hero__puntos label:nth-child(1),
+#h2:checked ~ .hero__puntos label:nth-child(2),
+#h3:checked ~ .hero__puntos label:nth-child(3),
+#h4:checked ~ .hero__puntos label:nth-child(4) {
+    width: 36px;
+    background: var(--terracota);
 }
 
-/* ============================================
-   CARRUSEL
-   ============================================ */
-.carrusel {
-    width: 100%;
-    overflow: hidden;
+/* en modo automatico el primer punto aparece activo */
+.hero:not(:has(input:checked)) .hero__puntos label:first-child {
+    width: 36px;
+    background: var(--terracota);
 }
 
-.carrusel__contenedor {
-    position: relative;
-    width: 100%;
+/* ---------- 4. Estructura comun de secciones ---------- */
+
+.section { padding: 90px 0; }
+
+.section__dentro {
     max-width: 1200px;
     margin: 0 auto;
+    padding: 0 20px;
 }
 
-.carrusel__pista {
-    display: flex;
-    transition: transform 0.5s ease;
+.section__cabecera { margin-bottom: 55px; }
+
+.section__tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracota);
+    margin-bottom: 12px;
 }
 
-.carrusel__slide {
-    min-width: 100%;
-    position: relative;
-    overflow: hidden;
+.section__cabecera h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--verde);
+    max-width: 22ch;
 }
 
-.carrusel__slide img {
-    width: 100%;
-    height: 500px;
-    object-fit: cover;
+.section__cabecera p {
+    color: var(--gris);
+    max-width: 55ch;
+    margin-top: 10px;
 }
 
-.carrusel__texto {
-    position: absolute;
-    bottom: 40px;
-    left: 40px;
-    background: rgba(0, 0, 0, 0.65);
-    color: #fff;
-    padding: 20px 30px;
-    border-radius: var(--radio-borde);
-    backdrop-filter: blur(5px);
-}
+/* ---------- 5. Paquetes (filas en zigzag) ---------- */
 
-.carrusel__texto h2 {
-    font-size: 1.8rem;
-    margin-bottom: 6px;
-}
+.paquetes { background: var(--crema); }
 
-.carrusel__texto p {
-    font-size: 1rem;
-    opacity: 0.9;
-}
-
-/* Puntos de navegación */
-.carrusel__controles {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 10px;
-    z-index: 10;
-}
-
-.carrusel__punto {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: background var(--transicion);
-    padding: 0;
-}
-
-.carrusel__punto:hover {
-    background: rgba(255, 255, 255, 0.8);
-}
-
-.carrusel__punto.activo {
-    background: var(--color-secundario);
-}
-
-/* Flechas del carrusel */
-.carrusel__flecha {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 45px;
-    height: 45px;
-    background: rgba(0, 0, 0, 0.4);
-    color: #fff;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    line-height: 1;
-    transition: background var(--transicion);
-    backdrop-filter: blur(3px);
-    z-index: 10;
-}
-
-.carrusel__flecha:hover {
-    background: rgba(0, 0, 0, 0.7);
-}
-
-.carrusel__flecha--izq {
-    left: 15px;
-}
-
-.carrusel__flecha--der {
-    right: 15px;
-}
-
-/* ============================================
-   DESTINOS / PAQUETES
-   ============================================ */
-.destinos {
-    padding: 80px 0;
-    background-color: var(--color-fondo-gris);
-}
-
-.destinos__grid {
+.paquete {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(25px, 5vw, 70px);
+    align-items: center;
+    padding: 45px 0;
+    border-top: 1px solid var(--linea);
 }
 
-.destinos__card {
-    background: var(--color-fondo);
-    border-radius: var(--radio-borde);
-    overflow: hidden;
-    box-shadow: var(--sombra-suave);
-    transition: transform var(--transicion), box-shadow var(--transicion);
-}
+.paquete:last-child { border-bottom: 1px solid var(--linea); }
 
-.destinos__card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--sombra-fuerte);
-}
+/* en los paquetes pares el texto va a la izquierda y la foto a la derecha */
+.paquete:nth-of-type(even) .paquete__info { order: -1; }
 
-.destinos__card-img img {
+.paquete__img img {
     width: 100%;
-    height: 220px;
+    height: 340px;
     object-fit: cover;
+    border: 1px solid var(--linea);
+    box-shadow: var(--sombra);
+    transition: transform 0.4s;
 }
 
-.destinos__card-contenido {
-    padding: 24px;
+.paquete:hover .paquete__img img { transform: scale(1.01); }
+
+.paquete__ruta {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracota);
 }
 
-.destinos__card-contenido h3 {
-    font-size: 1.4rem;
-    color: var(--color-primario-oscuro);
-    margin-bottom: 10px;
+.paquete__info h3 {
+    font-size: 2rem;
+    color: var(--verde);
+    margin: 8px 0 14px;
 }
 
-.destinos__card-contenido p {
-    color: var(--color-texto-claro);
-    font-size: 0.95rem;
-    margin-bottom: 16px;
-    line-height: 1.7;
-}
+.paquete__info > p { color: var(--gris); margin-bottom: 20px; max-width: 55ch; }
 
-.destinos__card-detalles {
+.paquete__meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 14px;
-    border-top: 1px solid var(--color-borde);
+    padding: 16px 0;
+    border-top: 1px solid var(--linea);
+    border-bottom: 1px solid var(--linea);
+    margin-bottom: 16px;
 }
 
-.destinos__duracion {
-    font-size: 0.9rem;
-    color: var(--color-texto-claro);
-    font-style: italic;
+.paquete__duracion {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gris);
 }
 
-.destinos__precio {
-    font-size: 1.3rem;
+.paquete__precio {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
     font-weight: 700;
-    color: var(--color-secundario);
+    color: var(--terracota);
 }
 
-/* ============================================
-   GALERÍA DE FOTOS - CSS GRID
-   ============================================ */
-.galeria {
-    padding: 80px 0;
-    background-color: var(--color-fondo);
+.enlace {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
+    border-bottom: 2px solid var(--terracota);
+    padding-bottom: 3px;
+    transition: 0.3s;
 }
+
+.enlace:hover { color: var(--terracota); }
+
+/* ---------- 6. Galería tipo "polaroid" ---------- */
+
+.galeria { background: var(--papel); }
 
 .galeria__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
 }
 
-.galeria__item {
-    position: relative;
-    border-radius: var(--radio-borde);
-    overflow: hidden;
-    cursor: pointer;
-    aspect-ratio: 4 / 3;
+/* dos fotos ocupan doble ancho para romper la cuadricula */
+.foto--ancha { grid-column: span 2; }
+
+.foto {
+    background: var(--crema);
+    border: 1px solid var(--linea);
+    padding: 8px 8px 0;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s;
 }
 
-.galeria__item img {
+.foto:hover {
+    transform: rotate(-1.5deg) translateY(-5px);
+}
+
+.foto img {
     width: 100%;
-    height: 100%;
+    height: 230px;
     object-fit: cover;
-    transition: transform 0.4s ease;
 }
 
-.galeria__item:hover img {
-    transform: scale(1.08);
-}
-
-.galeria__overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
-    color: #fff;
-    padding: 20px 16px 14px;
-    opacity: 0;
-    transition: opacity var(--transicion);
-}
-
-.galeria__item:hover .galeria__overlay {
-    opacity: 1;
-}
-
-.galeria__overlay span {
+.foto figcaption {
+    padding: 12px 6px 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
     font-size: 0.95rem;
-    font-weight: 500;
+    color: var(--verde);
+    text-align: center;
 }
 
-/* ============================================
-   RESEÑAS DE CLIENTES
-   ============================================ */
-.resenas {
-    padding: 80px 0;
-    background-color: var(--color-fondo-gris);
-}
+/* ---------- 7. Reseñas (citas editoriales) ---------- */
+
+.resenas { background: var(--crema); }
 
 .resenas__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
 }
 
-.resenas__card {
-    background: var(--color-fondo);
-    border-radius: var(--radio-borde);
-    padding: 30px;
-    box-shadow: var(--sombra-suave);
-    transition: transform var(--transicion), box-shadow var(--transicion);
+.resena {
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-top: 4px solid var(--terracota);
+    padding: 28px;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
 }
 
-.resenas__card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--sombra-media);
+.resena__comilla {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--terracota);
+    margin-bottom: -8px;
 }
 
-.resenas__cabecera {
+.resena__texto {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--tinta);
+    flex: 1;
+}
+
+.resena__autor {
     display: flex;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--linea);
 }
 
-.resenas__foto {
-    width: 56px;
-    height: 56px;
+.resena__autor img {
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid var(--color-primario);
+    border: 2px solid var(--verde);
 }
 
-.resenas__info h4 {
-    font-size: 1.05rem;
-    color: var(--color-primario-oscuro);
+.resena__autor h4 { font-size: 1rem; color: var(--verde); }
+
+.resena__autor span {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gris);
 }
 
-.resenas__info span {
-    font-size: 0.85rem;
-    color: var(--color-texto-claro);
-}
+/* ---------- 8. Formulario ---------- */
 
-.resenas__estrellas {
-    color: var(--color-secundario);
-    font-size: 1.2rem;
-    margin-bottom: 12px;
-    letter-spacing: 2px;
-}
+.contacto { background: var(--papel); }
 
-.resenas__card > p {
-    color: var(--color-texto-claro);
-    font-size: 0.95rem;
-    line-height: 1.7;
-    font-style: italic;
-}
-
-/* ============================================
-   FORMULARIO DE CONTACTO
-   ============================================ */
-.contacto {
-    padding: 80px 0;
-    background-color: var(--color-fondo);
-}
-
-.contacto__formulario {
-    max-width: 700px;
+.formulario {
+    max-width: 640px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
 
-.contacto__fila {
-    display: flex;
-    gap: 20px;
-}
+.formulario__fila { display: flex; gap: 22px; }
 
-.contacto__campo {
+.formulario__campo {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-.contacto__campo label {
-    font-weight: 600;
-    font-size: 0.95rem;
+.formulario__campo label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--verde);
     margin-bottom: 6px;
-    color: var(--color-primario-oscuro);
 }
 
-.contacto__campo input,
-.contacto__campo textarea {
-    padding: 12px 16px;
-    border: 2px solid var(--color-borde);
-    border-radius: var(--radio-borde);
+/* campos sin caja: solo una linea inferior */
+.formulario__campo input,
+.formulario__campo select,
+.formulario__campo textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--linea);
+    padding: 8px 2px;
     font-family: inherit;
     font-size: 1rem;
-    color: var(--color-texto);
-    transition: border-color var(--transicion), box-shadow var(--transicion);
+    color: var(--tinta);
     resize: vertical;
 }
 
-.contacto__campo input:focus,
-.contacto__campo textarea:focus {
+.formulario__campo input:focus,
+.formulario__campo select:focus,
+.formulario__campo textarea:focus {
     outline: none;
-    border-color: var(--color-primario);
-    box-shadow: 0 0 0 3px rgba(26, 115, 167, 0.15);
+    border-bottom-color: var(--terracota);
 }
 
-.contacto__campo input::placeholder,
-.contacto__campo textarea::placeholder {
-    color: #aaa;
-}
+.formulario__campo input::placeholder,
+.formulario__campo textarea::placeholder { color: #b5ad9c; }
 
-.contacto__boton {
-    align-self: center;
-    padding: 14px 40px;
-    background-color: var(--color-primario);
-    color: var(--color-fondo);
+.boton {
+    align-self: flex-start;
+    background: var(--verde);
+    color: var(--crema);
     border: none;
-    border-radius: var(--radio-borde);
-    font-size: 1.05rem;
-    font-weight: 600;
+    padding: 14px 34px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: background-color var(--transicion), transform var(--transicion);
+    box-shadow: var(--sombra);
+    transition: 0.3s;
 }
 
-.contacto__boton:hover {
-    background-color: var(--color-primario-oscuro);
+.boton:hover {
+    background: var(--terracota);
     transform: translateY(-2px);
 }
 
-/* ============================================
-   FOOTER
-   ============================================ */
-.footer {
-    background-color: var(--color-fondo-oscuro);
-    color: #ccc;
-    padding: 60px 0 0;
+/* ---------- 9. Footer ---------- */
+
+.site-footer {
+    background: var(--verde-oscuro);
+    color: #c9c2b2;
 }
 
-.footer__contenedor {
+.site-footer__dentro {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 60px 20px 40px;
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     gap: 40px;
 }
 
-.footer__columna h3 {
-    color: var(--color-fondo);
-    font-size: 1.4rem;
-    margin-bottom: 14px;
+.site-footer__marca { display: flex; flex-direction: column; align-items: flex-start; }
+
+.site-footer__marca img { height: 46px; margin-bottom: 10px; }
+
+.site-footer__marca h3 {
+    font-size: 1.8rem;
+    color: var(--crema);
+    margin-bottom: 10px;
 }
 
-.footer__columna h4 {
-    color: var(--color-fondo);
-    font-size: 1.1rem;
-    margin-bottom: 14px;
+.site-footer__marca p { font-size: 0.9rem; max-width: 40ch; }
+
+.site-footer__columna h4 {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracota);
+    margin-bottom: 16px;
 }
 
-.footer__columna p {
-    font-size: 0.95rem;
-    line-height: 1.8;
+.site-footer__columna li { margin-bottom: 8px; font-size: 0.9rem; }
+
+.site-footer__columna a:hover { color: var(--terracota); }
+
+.site-footer__abajo {
+    border-top: 1px solid rgba(255, 252, 244, 0.15);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-.footer__columna ul li {
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-}
+/* ---------- 10. Responsive ---------- */
 
-.footer__columna ul li a:hover {
-    color: var(--color-secundario);
-}
-
-.footer__abajo {
-    text-align: center;
-    padding: 20px;
-    margin-top: 40px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 0.9rem;
-}
-
-/* ============================================
-   RESPONSIVE - TABLET
-   ============================================ */
 @media (max-width: 900px) {
-    .header__contenedor {
-        flex-direction: column;
-        height: auto;
-        padding: 12px 20px;
-        gap: 10px;
-    }
+    .topbar p:last-child { display: none; }
 
-    .header__menu {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+    .hero { height: 62vh; min-height: 420px; }
 
-    .carrusel__slide img {
-        height: 350px;
-    }
+    .paquete { grid-template-columns: 1fr; }
 
-    .carrusel__texto {
-        left: 20px;
-        bottom: 20px;
-    }
+    .paquete:nth-of-type(even) .paquete__info { order: 0; }
 
-    .carrusel__texto h2 {
-        font-size: 1.4rem;
-    }
+    .paquete__img img { height: 280px; }
 
-    .footer__contenedor {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
+    .galeria__grid { grid-template-columns: repeat(2, 1fr); }
+
+    .resenas__grid { grid-template-columns: 1fr; }
+
+    .site-footer__dentro { grid-template-columns: 1fr; }
 }
 
-/* ============================================
-   RESPONSIVE - MÓVIL
-   ============================================ */
 @media (max-width: 600px) {
-    .seccion__titulo {
-        font-size: 1.6rem;
-    }
+    .topbar { display: none; }
 
-    .seccion__subtitulo {
-        font-size: 0.95rem;
-        margin-bottom: 30px;
-    }
+    .site-header__dentro { flex-direction: column; gap: 10px; padding: 10px; }
 
-    .header__menu a {
-        padding: 6px 10px;
-        font-size: 0.9rem;
-    }
+    .nav ul { flex-wrap: wrap; justify-content: center; }
 
-    .carrusel__slide img {
-        height: 250px;
-    }
+    .hero { height: 58vh; min-height: 380px; }
 
-    .carrusel__texto {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        padding: 14px 18px;
-    }
+    .hero__texto { left: 16px; right: 16px; bottom: 74px; }
 
-    .carrusel__texto h2 {
-        font-size: 1.1rem;
-    }
+    .hero__texto h1 { font-size: 1.8rem; }
 
-    .carrusel__texto p {
-        font-size: 0.85rem;
-    }
+    .hero__flechas { display: none; }
 
-    .carrusel__flecha {
-        display: none;
-    }
+    .hero__contador { top: 14px; right: 16px; font-size: 1rem; }
 
-    .destinos__grid {
-        grid-template-columns: 1fr;
-    }
+    .hero__puntos { right: 16px; }
 
-    .galeria__grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
+    .section { padding: 60px 0; }
 
-    .resenas__grid {
-        grid-template-columns: 1fr;
-    }
+    .galeria__grid { grid-template-columns: 1fr; }
 
-    .contacto__fila {
-        flex-direction: column;
-    }
+    .foto--ancha { grid-column: span 1; }
 
-    .contacto__formulario {
-        padding: 0 10px;
-    }
+    .formulario__fila { flex-direction: column; }
+
+    .site-footer__abajo { flex-direction: column; text-align: center; }
 }
