@@ -80,7 +80,7 @@ ul { list-style: none; }
 
 .logo img { height: 44px; }
 
-.logo span {
+.logo h1 {
     font-family: 'Playfair Display', serif;
     font-size: 1.7rem;
     font-weight: 700;
@@ -183,7 +183,7 @@ ul { list-style: none; }
     margin-bottom: 14px;
 }
 
-.hero__texto h1 {
+.hero__texto h2 {
     font-size: clamp(2.2rem, 5vw, 4rem);
     margin-bottom: 10px;
 }
@@ -487,7 +487,7 @@ ul { list-style: none; }
     border: 2px solid var(--verde);
 }
 
-.resena__autor h4 { font-size: 1rem; color: var(--verde); }
+.resena__autor h3 { font-size: 1rem; color: var(--verde); }
 
 .resena__autor span {
     font-size: 0.75rem;
@@ -590,7 +590,7 @@ ul { list-style: none; }
 
 .site-footer__marca img { height: 46px; margin-bottom: 10px; }
 
-.site-footer__marca h3 {
+.site-footer__marca h2 {
     font-size: 1.8rem;
     color: var(--crema);
     margin-bottom: 10px;
@@ -598,7 +598,7 @@ ul { list-style: none; }
 
 .site-footer__marca p { font-size: 0.9rem; max-width: 40ch; }
 
-.site-footer__columna h4 {
+.site-footer__columna h3 {
     font-size: 0.8rem;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -653,7 +653,7 @@ ul { list-style: none; }
 
     .hero__texto { left: 16px; right: 16px; bottom: 74px; }
 
-    .hero__texto h1 { font-size: 1.8rem; }
+    .hero__texto h2 { font-size: 1.8rem; }
 
     .hero__flechas { display: none; }
 
